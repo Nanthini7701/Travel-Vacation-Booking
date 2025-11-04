@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wanderwise Travel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+      color: #333;
+    }
+
+    /* ===== NAVBAR ===== */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 50px;
+      background: #fff;
+     
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo img {
+      width: 50px;
+      height: 50px;
+    }
+
+    nav ul {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+     align-items: center;
+      gap: 25px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #000;
+       text-decoration: underline;
+    }
+
+   /* ===== PROFILE DROPDOWN ===== */
+    .profile-wrapper {
+      position: relative;
+    }
+
+    .profile-img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .dropdown {
+      position: absolute;
+      right: 0;
+      top: 60px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      display: none;
+      flex-direction: column;
+      min-width: 200px;
+      z-index: 200;
+      overflow: hidden;
+    }
+
+    .dropdown a {
+      text-decoration: none;
+      color: #333;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .dropdown a:hover {
+      background: #ff3b3b;
+      color: #fff;
+    }
+
+    .dropdown.active {
+      display: flex;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+
+    /* ===== SEARCH BAR ===== */
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: #ff3b3b;
+      border-radius: 30px;
+      padding: 5px 20px;
+      width: 650px;
+    }
+
+    .search-bar input {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #fff;
+      width: 100%;
+      padding: 8px;
+    }
+
+    .search-bar input::placeholder {
+      color: #fff;
+    }
+
+    .search-bar i {
+      color: #fff;
+      font-size: 18px;
+    }
+    .icons{display:flex;align-items:center;gap:20px;font-size:20px;position:relative;}
+.icon-btn{position:relative;cursor:pointer;}
+.counter{
+  position:absolute;top:-6px;right:-10px;
+  background:red;color:white;border-radius:50%;
+  font-size:12px;padding:2px 6px;
+}
+
+/* MAIN LAYOUT */
+main{display:flex;gap:30px;padding:30px 50px;}
+
+/* FILTER SECTION */
+.filter{
+  width:22%;background:#ff3b3b;color:white;
+  border-radius:15px;padding:25px;
+  height:fit-content;
+}
+.filter h3{margin-bottom:15px;font-size:20px;}
+.filter label{font-size:14px;display:block;margin:6px 0;}
+.filter input[type=text],.filter input[type=number]{
+  width:100%;padding:6px;border:none;border-radius:6px;margin-bottom:10px;
+}
+.filter .section{margin-bottom:25px;}
+.filter input[type=checkbox],.filter input[type=radio]{margin-right:8px;}
+
+/* DESTINATIONS GRID */
+.destinations{
+  flex:1;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.card{
+  background:white;
+  height: 250px;
+  width: 200px;
+  border-radius:10px;
+  box-shadow:0 4px 8px rgba(0,0,0,0.1);
+  overflow:hidden;
+  position:relative;
+  transition:transform .3s;
+}
+.card:hover{transform:scale(1.03);}
+.card img{
+  width:100%;height:130px;object-fit:cover;
+}
+.card .fav{
+  position:absolute;top:10px;right:10px;
+  background:white;border-radius:50%;padding:5px;
+  color:#ff3b3b;font-size:16px;cursor:pointer;
+  transition:.3s;
+}
+.card .fav.active{color:white;background:#ff3b3b;}
+.card-info{
+  background:#ff3b3b;color:white;padding:10px;text-align:center;
+}
+.card-info h4{font-size:15px;margin-bottom:4px;}
+.card-info p{font-size:13px;}
+.card-info button{
+  margin-top:8px;padding:5px 15px;
+  border:none;border-radius:20px;background:white;color:#ff3b3b;
+  cursor:pointer;font-weight:600;transition:.3s;
+}
+.card-info button:hover{background:#ffe3e3;}
+
+       /* ===== FOOTER ===== */
+    footer {
+  background-color: #000;
+  color: #fff;
+  padding: 50px 60px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 40px;
+  align-items: start;
+}
+
+.footer-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer-logo img {
+  width: 60px;
+  margin-bottom: 10px;
+}
+
+.footer-logo h3 {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.footer-column h4 {
+  color: #fff;
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 6px;
+}
+
+.footer-column ul li a {
+  text-decoration: none;
+  color: #ccc;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.footer-column ul li a:hover {
+  color: #fff;
+}
+
+.contact p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ddd;
+}
+
+.footer-profile {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-top: 10px;
+  object-fit: cover;
+}
+
+.social-icons {
+  margin-top: 10px;
+}
+
+.social-icons span {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.social-icons .icons i {
+  color: #fff;
+  margin-right: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.social-icons .icons i:hover {
+  color: #ff3b3b;
+}
+
+.footer-bottom {
+  border-top: 1px solid #222;
+  margin-top: 30px;
+  padding-top: 15px;
+  text-align: center;
+}
+
+.footer-bottom p {
+  font-size: 13px;
+  color: #ccc;
+}
+
+.footer-links {
+  margin-top: 5px;
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  margin: 0 5px;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: #ff3b3b;
+}
+
+
+    @media(max-width:768px) {
+      .main {
+        flex-direction: column;
+      }
+
+      .search-bar {
+        width: 100%;
+      }
+
+      header {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+       footer {
+    padding: 40px 20px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    text-align: left;
+  }
+
+  .footer-profile {
+    width: 60px;
+    height: 60px;
+  }
+
+  .footer-bottom {
+    font-size: 12px;
+  }
+    }
+    @media(max-width:480px){
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+ </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="logo">
+      <img src="images/earthflight.png" alt="">
+      <h2>Wanderwise</h2>
+    </div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search Destinations">
+      <i class="fas fa-search"></i>
+    </div> 
+    <div class="icons"> 
+      <div class="profile-wrapper">
+        <img src="images/pro1.png" class="profile-img" alt="Profile">
+        <div class="dropdown" id="profileDropdown">
+          <a href="personal-info.html"><i class="fa fa-user"></i> Personal Information</a>
+          <a href="my-booking.html"><i class="fa fa-suitcase"></i> My Booking</a>
+          <a href="password-manager.html"><i class="fa fa-lock"></i> Password Manager</a>
+          <a href="logout.html"><i class="fa fa-sign-out-alt"></i> Logout</a>
+        </div>
+      </div>
+      <i class="fas fa-heart" onclick="window.location.href='Wishlist.html'"></i>
+      <i class="fas fa-shopping-cart" onclick="window.location.href='Cart.html'"></i>
+      <i class="fa fa-bell"></i>
+    </div>
+      
+  </header>
+ <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Destination.html">Destinations</a></li>
+        <li><a href="Categories.html">Categories</a></li>
+        <li><a href="Package.html">Packages</a></li>
+        <li><a href="Blog.html">Blogs</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+<main>
+  <!-- FILTER SECTION -->
+  <aside class="filter">
+    <h3>Filter Section</h3>
+
+
+      <label>Price Range</label>
+      <input type="range" min="10000" max="200000" step="1000">
+      
+      <h4>Destination</h4>
+      <input type="text" placeholder="Country">
+      <input type="text" placeholder="City">
+
+      <h4>From / To</h4>
+      <input type="date">
+      <input type="date">
+
+      <h4>Duration</h4>
+      <input type="number" placeholder="Days">
+
+      <h4>Trip Type</h4>
+      <label><input type="checkbox"> Beach Holiday</label>
+      <label><input type="checkbox"> Adventure Holiday</label>
+      <label><input type="checkbox"> Honeymoon</label>
+      <label><input type="checkbox"> Family Trip</label>
+      <label><input type="checkbox"> Cultural Trip</label>
+      <label><input type="checkbox"> Budget Travel</label>
+
+      <h4>Accommodation Type</h4>
+      <label><input type="radio" name="acc"> Hotel</label>
+      <label><input type="radio" name="acc"> Resort</label>
+      <label><input type="radio" name="acc"> Villa</label>
+      <label><input type="radio" name="acc"> Hostel</label>
+      <label><input type="radio" name="acc"> Cruise</label>
+
+      <h4>Departure City</h4>
+      <label><input type="radio" name="city"> Mumbai</label>
+      <label><input type="radio" name="city"> Delhi</label>
+      <label><input type="radio" name="city"> Bangalore</label>
+      <label><input type="radio" name="city"> Chennai</label>
+      <label><input type="radio" name="city"> Kolkata</label>
+
+      <h4>Special Offer</h4>
+      <label><input type="radio" name="offer"> Discount</label>
+      <label><input type="radio" name="offer"> Last-minute deals</label>
+      <label><input type="radio" name="offer"> All-inclusive</label>
+
+      <h4>Suitable For</h4>
+      <label><input type="radio" name="suit"> Solo</label>
+      <label><input type="radio" name="suit"> Couple</label>
+      <label><input type="radio" name="suit"> Family</label>
+
+      <h4>Ratings</h4>
+      <label><input type="radio" name="rate"> 5 Star</label>
+      <label><input type="radio" name="rate"> 4 Star & Above</label>
+
+      <button class="submit-btn"   onclick="window.location.href='FilterSub.html'">Apply Filters</button>
+  </aside>
+
+  <!-- DESTINATION CARDS -->
+  <section class="destinations" id="destinations">
+    <!-- Sample Cards with dataset attributes for filtering -->
+
+    <div class="card" data-trip="family" data-stay="villa">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/paris111.png" alt="Paris">
+      <div class="card-info"><h4>Paris</h4><p>Family Trip<br>$1200</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+    <div class="card" data-trip="beach" data-stay="resort">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/green11.png" alt="Bali">
+      <div class="card-info"><h4>Bali</h4><p>Beach Holiday<br>$2200</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+
+    <div class="card" data-trip="family" data-stay="villa">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/suninwater.png" alt="Paris">
+      <div class="card-info"><h4>Cape Twon</h4><p>Family Trip<br>$1200</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+    <div class="card" data-trip="adventure" data-stay="hotel">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/babyes.png" alt="Mangoliya">
+      <div class="card-info"><h4>Mangoliya</h4><p>Adventure<br>$1800</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+
+    <div class="card" data-trip="family" data-stay="villa">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/camel.png" alt="Paris">
+      <div class="card-info"><h4>Megalaya</h4><p>Family Trip<br>$1200</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+
+    <div class="card" data-trip="budget" data-stay="hotel">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/light.png" alt="Egypt">
+      <div class="card-info"><h4>Egypt</h4><p>Budget Travel<br>$900</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+
+    <div class="card" data-trip="beach" data-stay="villa">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/beachgirl.png" alt="Maldives">
+      <div class="card-info"><h4>Maldives</h4><p>Beach Holiday<br>$2400</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+
+    <div class="card" data-trip="adventure" data-stay="resort">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/mushrom.png" alt="Sigman">
+      <div class="card-info"><h4>Sigman</h4><p>Adventure<br>$1500</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+
+     <div class="card" data-trip="adventure" data-stay="resort">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/naiyagara.png" alt="Sigman">
+      <div class="card-info"><h4>Nayagara</h4><p>Adventure<br>$1500</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+
+     <div class="card" data-trip="adventure" data-stay="resort">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/bluewhite.png" alt="Sigman">
+      <div class="card-info"><h4>Antartica</h4><p>Adventure<br>$1500</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+     <div class="card" data-trip="adventure" data-stay="resort">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/lightbig.png" alt="Sigman">
+      <div class="card-info"><h4>Rome</h4><p>Adventure<br>$1500</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+
+     <div class="card" data-trip="adventure" data-stay="resort">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/cocunet.png" alt="Sigman">
+      <div class="card-info"><h4>California</h4><p>Adventure<br>$1500</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+
+     <div class="card" data-trip="adventure" data-stay="resort">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/boatwithgirl.png" alt="Sigman">
+      <div class="card-info"><h4>Kiyana/h4><p>Adventure<br>$1500</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+
+     <div class="card" data-trip="adventure" data-stay="resort">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/boatinice.png" alt="Sigman">
+      <div class="card-info"><h4>Sihsa Twon</h4><p>Adventure<br>$1500</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+
+     <div class="card" data-trip="adventure" data-stay="resort">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/beachwithpeople.png" alt="Sigman">
+      <div class="card-info"><h4>Narackp</h4><p>Adventure<br>$1500</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+
+     <div class="card" data-trip="adventure" data-stay="resort">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/iceinpeople.png" alt="Sigman">
+      <div class="card-info"><h4>Purtaguese</h4><p>Adventure<br>$1500</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+
+     <div class="card" data-trip="adventure" data-stay="resort">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/triangleview.png" alt="Sigman">
+      <div class="card-info"><h4>throne canava</h4><p>Adventure<br>$1500</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+
+     <div class="card" data-trip="adventure" data-stay="resort">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/taj.png" alt="Sigman">
+      <div class="card-info"><h4>India</h4><p>Adventure<br>$1500</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+
+     <div class="card" data-trip="adventure" data-stay="resort">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/icesun.png" alt="Sigman">
+      <div class="card-info"><h4>Simismdslo/h4><p>Adventure<br>$1500</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+
+     <div class="card" data-trip="adventure" data-stay="resort">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/ship.png" alt="Sigman">
+      <div class="card-info"><h4>Ocean later</h4><p>Adventure<br>$1500</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+
+     <div class="card" data-trip="adventure" data-stay="resort">
+      <i class="fa-solid fa-heart fav"></i>
+      <img src="images/boatwith2people.png" alt="Sigman">
+      <div class="card-info"><h4>Blue Ocean later</h4><p>Adventure<br>$1500</p><button onclick="window.location.href='Buynow.html'">Book now</button></div>
+    </div>
+
+
+  </section>
+</main>
+  <!-- ===== FOOTER ===== -->
+ <footer>
+  <div class="footer-container">
+    <div class="footer-logo">
+      <img src="images/earthflight.png" alt="Wanderwise logo">
+      <h3>Wanderwise</h3>
+    </div>
+
+    <div class="footer-column">
+      <h4>About Us</h4>
+      <ul>
+        <li><a href="#">Who We Are</a></li>
+        <li><a href="#">Our Mission</a></li>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Success</a></li>
+        <li><a href="#">Vacations</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Browse</a></li>
+        <li><a href="#">Packages</a></li>
+        <li><a href="#">Categories</a></li>
+        <li><a href="#">Support</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#">Adventure</a></li>
+        <li><a href="#">Beach</a></li>
+        <li><a href="#">City Tours</a></li>
+        <li><a href="#">Family</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column contact">
+      <h4>Contact & Social</h4>
+      <p>123 Saik Street, Chennai, TN<br>
+         +91-7867980-688<br>
+         Wan@wanderwisetravel.com</p>
+      <img src="images/pro2.png" alt="Travel" class="footer-profile">
+      <div class="social-icons">
+        <span>Follow Us On :</span>
+        <div class="icons">
+          <i class="fab fa-youtube"></i>
+          <i class="fab fa-google"></i>
+          <i class="fab fa-facebook"></i>
+          <i class="fab fa-twitter"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 wanderwisevacation. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Terms & Conditions</a> | 
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+
+
+<!-- Font Awesome -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<script src="JS/category.js"></script>
+<script src="JS/dropdown.js"></script>
+  <script>
+    // Wishlist Toggle
+    document.querySelectorAll('.wishlist').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('active');
+        const icon = btn.querySelector('i');
+        icon.classList.toggle('fa-solid');
+        icon.classList.toggle('fa-regular');
+      });
+    });
+
+    // Book Now -> Add to Cart Alert
+    document.querySelectorAll('.card-content button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        alert('Added to cart!');
+      });
+    });
+  </script>
+
+</body>
+</html>

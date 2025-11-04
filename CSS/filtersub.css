@@ -1,0 +1,236 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #fff;
+  color: #333;
+}
+
+/* HEADER */
+.ww-header {
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.ww-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 5%;
+}
+
+.ww-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+.ww-logo img {
+  width: 40px;
+}
+
+.ww-searchbar {
+  display: flex;
+  background: #ff2d2d;
+  border-radius: 30px;
+  overflow: hidden;
+  width: 400px;
+  max-width: 100%;
+}
+
+.ww-searchbar input {
+  flex: 1;
+  border: none;
+  padding: 10px 15px;
+  outline: none;
+  color: white;
+  background: #ff2d2d;
+  font-size: 0.95rem;
+}
+
+.ww-searchbar input::placeholder {
+  color: #fff;
+}
+
+.ww-searchbar button {
+  border: none;
+  background: #ff2d2d;
+  color: #fff;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+.ww-icons i {
+  font-size: 1.2rem;
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+/* NAVIGATION */
+.ww-nav {
+  text-align: center;
+  background: #fff;
+  padding: 10px 0;
+}
+
+.ww-nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.ww-nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.ww-nav a:hover {
+  color: #ff2d2d;
+}
+
+/* MAIN */
+.ww-main {
+  padding: 40px 5%;
+  text-align: center;
+}
+
+.ww-title {
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+  color: #111;
+}
+
+.ww-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.ww-card {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+  background: #fff;
+}
+
+.ww-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.ww-card-info {
+  background: #ff2d2d;
+  color: white;
+  padding: 15px;
+}
+
+.ww-card-info h3 {
+  font-size: 1.2rem;
+}
+
+.ww-card-info p {
+  font-size: 0.9rem;
+  margin: 3px 0;
+}
+
+.ww-card-info button {
+  background: #fff;
+  color: #ff2d2d;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.ww-card-info button:hover {
+  background: #ff5555;
+  color: #fff;
+}
+
+/* FOOTER */
+.ww-footer {
+  background: #000;
+  color: #fff;
+  padding: 50px 5% 20px;
+}
+
+.ww-footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.ww-footer-logo img {
+  width: 50px;
+}
+
+.ww-footer-logo p {
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.ww-footer-col h4 {
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.ww-footer-col ul {
+  list-style: none;
+}
+
+.ww-footer-col li {
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.ww-social i {
+  margin-right: 10px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.ww-footer-bottom {
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.ww-footer-bottom a {
+  color: #ff2d2d;
+  text-decoration: none;
+}
+
+.ww-footer-bottom a:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .ww-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ww-searchbar {
+    width: 100%;
+  }
+
+  .ww-icons {
+    display: flex;
+    justify-content: center;
+  }
+}

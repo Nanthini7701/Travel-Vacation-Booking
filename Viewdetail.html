@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wanderwise Travel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+      color: #333;
+    }
+
+    /* ===== NAVBAR ===== */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 50px;
+      background: #fff;
+     
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo img {
+      width: 50px;
+      height: 50px;
+    }
+
+    nav ul {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+     align-items: center;
+      gap: 25px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #000;
+       text-decoration: underline;
+    }
+
+    .icons {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 18px;
+    }
+/* ===== PROFILE DROPDOWN ===== */
+    .profile-wrapper {
+      position: relative;
+    }
+
+    .profile-img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .dropdown {
+      position: absolute;
+      right: 0;
+      top: 60px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      display: none;
+      flex-direction: column;
+      min-width: 200px;
+      z-index: 200;
+      overflow: hidden;
+    }
+
+    .dropdown a {
+      text-decoration: none;
+      color: #333;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .dropdown a:hover {
+      background: #ff3b3b;
+      color: #fff;
+    }
+
+    .dropdown.active {
+      display: flex;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== SEARCH BAR ===== */
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: #ff3b3b;
+      border-radius: 30px;
+      padding: 5px 20px;
+      width: 650px;
+    }
+
+    .search-bar input {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #fff;
+      width: 100%;
+      padding: 8px;
+    }
+
+    .search-bar input::placeholder {
+      color: #fff;
+    }
+
+    .search-bar i {
+      color: #fff;
+      font-size: 18px;
+    }
+
+    /* HERO SECTION */
+    .trip-section {
+      text-align: center;
+      padding: 50px 5%;
+    }
+
+    .trip-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      align-items: center;
+    }
+
+   .trip-image {
+  flex: 1 1 350px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.trip-image img {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* 🔴 Red overlay info bar */
+.trip-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #ff2e00;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.trip-info h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.trip-info p {
+  font-size: 14px;
+  margin: 2px 0;
+}
+
+.trip-rating {
+  text-align: right;
+}
+
+.trip-rating span {
+  font-size: 14px;
+  display: block;
+  font-weight: 600;
+}
+
+.trip-rating .stars {
+  color: gold;
+  font-size: 16px;
+}
+.trip-details {
+      flex: 1 1 350px;
+      text-align: left;
+    }
+
+    .trip-details h2 {
+      margin-bottom: 10px;
+    }
+
+    .trip-details p {
+      margin: 8px 0;
+      line-height: 1.6;
+    }
+
+    .buy-btn {
+      background: #ff2e00;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    .buy-btn:hover {
+      background: #ff5722;
+    }
+
+    /* AUTO-SCROLLING CARDS */
+    .scroll-container {
+      overflow: hidden;
+      width: 100%;
+      margin: 50px auto;
+    }
+
+    .scroll-content {
+      display: flex;
+      width: calc(250px * 16);
+      animation: scroll 30s linear infinite;
+    }
+
+    .scroll-content img {
+      width: 250px;
+      height: 180px;
+      border-radius: 10px;
+      margin: 0 10px;
+      object-fit: cover;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+       /* ===== FOOTER ===== */
+    footer {
+  background-color: #000;
+  color: #fff;
+  padding: 50px 60px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 40px;
+  align-items: start;
+}
+
+.footer-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer-logo img {
+  width: 60px;
+  margin-bottom: 10px;
+}
+
+.footer-logo h3 {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.footer-column h4 {
+  color: #fff;
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 6px;
+}
+
+.footer-column ul li a {
+  text-decoration: none;
+  color: #ccc;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.footer-column ul li a:hover {
+  color: #fff;
+}
+
+.contact p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ddd;
+}
+
+.footer-profile {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-top: 10px;
+  object-fit: cover;
+}
+
+.social-icons {
+  margin-top: 10px;
+}
+
+.social-icons span {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.social-icons .icons i {
+  color: #fff;
+  margin-right: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.social-icons .icons i:hover {
+  color: #ff3b3b;
+}
+
+.footer-bottom {
+  border-top: 1px solid #222;
+  margin-top: 30px;
+  padding-top: 15px;
+  text-align: center;
+}
+
+.footer-bottom p {
+  font-size: 13px;
+  color: #ccc;
+}
+
+.footer-links {
+  margin-top: 5px;
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  margin: 0 5px;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: #ff3b3b;
+}
+
+
+    @media(max-width:768px) {
+      .main {
+        flex-direction: column;
+      }
+
+      .search-bar {
+        width: 100%;
+      }
+
+      header {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+       .trip-info {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    padding: 10px 15px;
+  }
+
+  .trip-rating {
+    text-align: left;
+    margin-top: 8px;
+  }
+         .trip-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      .trip-details {
+        text-align: center;
+      }
+      .scroll-content img {
+        width: 180px;
+        height: 140px;
+      }
+       footer {
+    padding: 40px 20px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    text-align: left;
+  }
+
+  .footer-profile {
+    width: 60px;
+    height: 60px;
+  }
+
+  .footer-bottom {
+    font-size: 12px;
+  }
+    }
+    @media(max-width:480px){
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+ </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="logo">
+      <img src="images/earthflight.png" alt="">
+      <h2>Wanderwise</h2>
+    </div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search Destinations">
+      <i class="fas fa-search"></i>
+    </div> 
+   <div class="icons"> 
+      <div class="profile-wrapper">
+        <img src="images/pro1.png" class="profile-img" alt="Profile">
+        <div class="dropdown" id="profileDropdown">
+          <a href="personal-info.html"><i class="fa fa-user"></i> Personal Information</a>
+          <a href="my-booking.html"><i class="fa fa-suitcase"></i> My Booking</a>
+          <a href="password-manager.html"><i class="fa fa-lock"></i> Password Manager</a>
+          <a href="logout.html"><i class="fa fa-sign-out-alt"></i> Logout</a>
+        </div>
+      </div>
+      <i class="fas fa-heart" onclick="window.location.href='Wishlist.html'"></i>
+      <i class="fas fa-shopping-cart" onclick="window.location.href='Cart.html'"></i>
+      <i class="fa fa-bell"></i>
+    </div>
+      
+  </header>
+ <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Destination.html">Destinations</a></li>
+        <li><a href="Categories.html">Categories</a></li>
+        <li><a href="Package.html">Packages</a></li>
+        <li><a href="Blog.html">Blogs</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+
+     <!-- HERO SECTION -->
+  <section class="trip-section">
+  <h1>Bali Vacation Trip</h1>
+  <div class="trip-container">
+    <div class="trip-image">
+      <img src="images/green11.png" alt="Bali Rice Terraces">
+      <div class="trip-info">
+        <div>
+          <h3>Bali Vacation Trip</h3>
+          <p>8 Days / 7 Nights</p>
+          <p>Rs.25000</p>
+        </div>
+        <div class="trip-rating">
+          <span>50% Off</span>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="trip-details">
+      <h2>The Island of the Gods – Where Paradise Meets Culture</h2>
+      <p>Bali is more than just a destination — it's an experience. From its lush rice terraces and sacred temples to sun-drenched beaches and vibrant markets, Bali offers the perfect balance of relaxation, adventure, and cultural immersion.</p>
+      <p><b>Perfect For:</b><br>
+        Couples and honeymooners<br>
+        Solo travelers<br>
+        Adventure seekers and culture lovers<br>
+        Wellness retreats and digital nomads
+      </p>
+      <button class="buy-btn" onclick="window.location.href='Buynow.html'">Buy Now</button>
+    </div>
+  </div>
+</section>
+
+
+  <!-- AUTO SCROLLING DESTINATIONS -->
+  <div class="scroll-container">
+    <div class="scroll-content">
+      <img src="images/bluebeach.png" alt=""><br>
+       <h3>Maldives Destination</h3>
+      <img src="images/boat.png" alt=""><br>
+      <h3>Bali Destination</h3>
+      <img src="images/triangleview.png " alt=""><br>
+       <h3>Kumbano Destination</h3>
+      <img src="images/bluehouse.png" alt=""><br>
+       <h3>California Destination</h3>
+      <img src="images/paris11.png" alt=""><br>
+       <h3>Paris Destination</h3>
+      <img src="images/beachin2people.png" alt=""><br>
+       <h3>Tailand Destination</h3>
+      <img src="images/bluewhite.png" alt=""><br>
+       <h3>Maldivs Destination</h3>
+     
+      <!-- duplicate 8 for smooth loop -->
+       <img src="images/bluebeach.png" alt="">
+       <h3>Maldives Destination</h3>
+      <img src="images/boat.png" alt="">
+      <h3>Bali Destination</h3>
+      <img src="images/triangleview.png " alt="">
+       <h3>Kumbano Destination</h3>
+      <img src="images/bluehouse.png" alt="">
+       <h3>California Destination</h3>
+      <img src="images/paris11.png" alt="">
+       <h3>Paris Destination</h3>
+      <img src="images/beachin2people.png" alt="">
+       <h3>Tailand Destination</h3>
+      <img src="images/bluewhite.png" alt="">
+       <h3>Maldivs Destination</h3>
+    </div>
+  </div>
+
+    
+  <!-- ===== FOOTER ===== -->
+ <footer>
+  <div class="footer-container">
+    <div class="footer-logo">
+      <img src="images/earthflight.png" alt="Wanderwise logo">
+      <h3>Wanderwise</h3>
+    </div>
+
+    <div class="footer-column">
+      <h4>About Us</h4>
+      <ul>
+        <li><a href="#">Who We Are</a></li>
+        <li><a href="#">Our Mission</a></li>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Success</a></li>
+        <li><a href="#">Vacations</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Browse</a></li>
+        <li><a href="#">Packages</a></li>
+        <li><a href="#">Categories</a></li>
+        <li><a href="#">Support</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#">Adventure</a></li>
+        <li><a href="#">Beach</a></li>
+        <li><a href="#">City Tours</a></li>
+        <li><a href="#">Family</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column contact">
+      <h4>Contact & Social</h4>
+      <p>123 Saik Street, Chennai, TN<br>
+         +91-7867980-688<br>
+         Wan@wanderwisetravel.com</p>
+      <img src="images/pro2.png" alt="Travel" class="footer-profile">
+      <div class="social-icons">
+        <span>Follow Us On :</span>
+        <div class="icons">
+          <i class="fab fa-youtube"></i>
+          <i class="fab fa-google"></i>
+          <i class="fab fa-facebook"></i>
+          <i class="fab fa-twitter"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 wanderwisevacation. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Terms & Conditions</a> | 
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+
+
+<!-- Font Awesome -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<script src="JS/dropdown.js"></script>
+  <script>
+    // Wishlist Toggle
+    document.querySelectorAll('.wishlist').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('active');
+        const icon = btn.querySelector('i');
+        icon.classList.toggle('fa-solid');
+        icon.classList.toggle('fa-regular');
+      });
+    });
+
+    // Book Now -> Add to Cart Alert
+    document.querySelectorAll('.card-content button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        alert('Added to cart!');
+      });
+    });
+  </script>
+
+</body>
+</html>
